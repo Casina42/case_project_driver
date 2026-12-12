@@ -10,6 +10,7 @@
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Fede Casina");
 MODULE_DESCRIPTION("Invia utilizzo CPU (64-bit) ad Arduino");
+
 MODULE_VERSION("0.2");
 
 // Percorso della porta seriale di Arduino (controlla con 'ls /dev/tty*')
@@ -28,8 +29,11 @@ static void send_cpu_usage_to_device(int usage)
 	if (IS_ERR_OR_NULL(arduino_filp)) {
 		arduino_filp = filp_open(ARDUINO_PORT, O_WRONLY | O_NOCTTY, 0);
 		if (IS_ERR(arduino_filp)) {
-			pr_warn_ratelimited("Miodriver: impossibile aprire %s (err: %ld)\n", 
-						ARDUINO_PORT, PTR_ERR(arduino_filp));
+			pr_warn_ratelimited(
+				"Miodriver: impossibile aprire %s (err: %ld)\n", 
+				ARDUINO_PORT,
+				PTR_ERR(arduino_filp)
+			);
 			arduino_filp = NULL;
 			return;
 		}
